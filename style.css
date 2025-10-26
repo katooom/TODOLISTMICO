@@ -1,0 +1,191 @@
+/* General body */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #E0F7FA;
+    display: flex;
+}
+
+/* Login/Register container */
+.container {
+    background: #B2EBF2;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 300px;
+    margin: 100px auto;
+}
+
+.logo {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    background: #00ACC1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #00838F;
+}
+
+a {
+    color: #00838F;
+    text-decoration: none;
+}
+
+.error {
+    color: red;
+    font-size: 0.9em;
+}
+
+/* Dashboard Sidebar */
+.sidebar {
+    width: 220px;
+    background: #006064;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    min-height: 100vh;
+    transition: width 0.3s;
+}
+
+.sidebar.collapsed {
+    width: 60px;
+}
+
+.profile-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    background: #0097A7;
+}
+
+.profile-circle img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.sidebar button {
+    width: 90%;
+    padding: 10px;
+    margin: 5px 0;
+    background: #00ACC1;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background: #00838F;
+}
+
+/* Main content */
+.main-container {
+    flex: 1;
+    padding: 20px 20px 20px 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form at top */
+.todo-form {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.todo-form input, .todo-form select {
+    flex: 1;
+}
+
+button.addBtn {
+    flex: 0 0 auto;
+}
+
+/* Task Grid */
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.task-card {
+    background: #B2EBF2;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.task-card.low { border-left:5px solid #4DD0E1; }
+.task-card.medium { border-left:5px solid #26C6DA; }
+.task-card.high { border-left:5px solid #00ACC1; }
+.task-card.completed { text-decoration: line-through; color: gray; opacity: 0.7; }
+
+/* Task buttons */
+.task-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+}
+
+.task-buttons button {
+    flex: 1;
+    margin: 2px;
+    padding: 5px;
+    font-size: 0.85em;
+    background: #00ACC1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.task-buttons button:hover {
+    background: #00838F;
+}
+
+/* Archive/Trash */
+.archive-container, .trash-container {
+    background: #B2EBF2;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.archive-container h3, .trash-container h3 {
+    margin-top: 0;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - ToDo App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<img src="logo.png" alt="Logo" class="logo">
+<h2>Register</h2>
+<form id="registerForm">
+<input type="text" id="regUsername" placeholder="Username" required>
+<input type="password" id="regPassword" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+<p>Already have an account? <a href="index.html">Login</a></p>
+<p id="registerError" class="error"></p>
+</div>
+
+<script>
+const registerForm = document.getElementById('registerForm');
+registerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value.trim();
+    let users = JSON.parse(localStorage.getItem('users') || '{}');
+    if(users[username]){
+        document.getElementById('registerError').textContent='Username exists';
+    } else {
+        users[username] = password;
+        localStorage.setItem('users', JSON.stringify(users));
+        alert('Registered successfully! Login now.');
+        window.location.href='index.html';
+    }
+});
+</script>
+</body>
+</html>
